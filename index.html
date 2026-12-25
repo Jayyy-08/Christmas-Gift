@@ -196,66 +196,66 @@
     body.is-finale .tiny-star { animation-duration: 1.05s; }
 
     /* =====================================================================
-       GOLD-STITCHED CANDY-CANE RED & WHITE CROSSING RIBBONS (Lock Screen)
+       GOLD-STITCHED CANDY-CANE RED & WHITE CROSSING RIBBONS (Cross-Browser Smooth!)
        ===================================================================== */
     .ribbon-layer {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 3;
       pointer-events: none;
-      overflow: hidden;
-      transition: filter 0.5s ease, opacity 0.6s ease;
+      transform: translateZ(0);
+      transition: opacity 0.55s ease;
     }
-    body.is-sad .ribbon-layer { filter: saturate(0.18) brightness(0.85); }
+    body.is-sad .ribbon-layer { opacity: 0.55; }
 
     .ribbon {
       position: fixed;
-      overflow: hidden;
-      will-change: transform, opacity;
-      box-shadow: 0 8px 20px rgba(120, 4, 20, 0.26);
-      transition: transform 0.9s var(--ease-jelly), opacity 0.55s ease 0.18s;
+      z-index: 3;
+      box-shadow: 0 6px 16px rgba(120, 4, 20, 0.24);
+      transition: transform 0.8s var(--ease-jelly), opacity 0.5s ease 0.16s;
     }
 
     .ribbon-h {
       top: 50%;
+      height: 36px;
       height: var(--ribbon-size);
-      width: 53vw;
+      width: 54vw;
       background: repeating-linear-gradient(-45deg, #ffffff 0 15px, #ff3b52 15px 30px);
-      background-size: 42.4px 42.4px;
       border-top: 3.5px solid #ffffff;
       border-bottom: 3.5px solid #ffffff;
-      animation: ribbonMoveH 2.5s linear infinite;
     }
     .ribbon-h::after {
       content: "";
       position: absolute;
       inset: 0;
-      border-top: 2px dashed rgba(255, 212, 92, 0.68);
-      border-bottom: 2px dashed rgba(255, 212, 92, 0.68);
+      border-top: 2px dashed rgba(255, 212, 92, 0.72);
+      border-bottom: 2px dashed rgba(255, 212, 92, 0.72);
       margin: 4px 0;
+      pointer-events: none;
     }
 
     .ribbon-v {
       left: 50%;
+      width: 36px;
       width: var(--ribbon-size);
-      height: 53dvh;
+      height: 54vh;
+      height: 54dvh;
       background: repeating-linear-gradient(-45deg, #ffffff 0 15px, #ff3b52 15px 30px);
-      background-size: 42.4px 42.4px;
       border-left: 3.5px solid #ffffff;
       border-right: 3.5px solid #ffffff;
-      animation: ribbonMoveV 2.5s linear infinite;
     }
     .ribbon-v::after {
       content: "";
       position: absolute;
       inset: 0;
-      border-left: 2px dashed rgba(255, 212, 92, 0.68);
-      border-right: 2px dashed rgba(255, 212, 92, 0.68);
+      border-left: 2px dashed rgba(255, 212, 92, 0.72);
+      border-right: 2px dashed rgba(255, 212, 92, 0.72);
       margin: 0 4px;
+      pointer-events: none;
     }
-
-    @keyframes ribbonMoveH { from { background-position: 0 0; } to { background-position: 42.4px 0; } }
-    @keyframes ribbonMoveV { from { background-position: 0 0; } to { background-position: 0 42.4px; } }
 
     .ribbon-left { left: 0; transform: translate3d(0, -50%, 0); }
     .ribbon-right { right: 0; transform: translate3d(0, -50%, 0); }
@@ -266,6 +266,14 @@
     body.is-unlocked .ribbon-right { transform: translate3d(118%, -50%, 0); opacity: 0; }
     body.is-unlocked .ribbon-top { transform: translate3d(-50%, -118%, 0); opacity: 0; }
     body.is-unlocked .ribbon-bottom { transform: translate3d(-50%, 118%, 0); opacity: 0; }
+
+    /* Keep mobile browsers ultra smooth (avoid heavy rotating full-screen layers) */
+    @media (max-width: 768px) {
+      .sky-rays { animation: none; opacity: 0.78; }
+      .mega-line.l2 { display: none; }
+      .mega-line.l1 { animation-duration: 38s; }
+      .orb-3d { box-shadow: 0 6px 14px rgba(110, 4, 18, 0.18); }
+    }
 
     /* =====================================================================
        LOW SNOW BANK & MINI CHRISTMAS VILLAGE (Cabin, Snowman, Trees, Gift)
@@ -1727,6 +1735,48 @@
       100% { transform: translateY(-22px) scale(0.95, 1.09); }
     }
 
+    /* New 8 Bun Action Animations (bun25–bun32) */
+    .bun-actor.act-brush .bun-body-wrap { animation: actBrush 0.28s ease-in-out infinite alternate !important; }
+    @keyframes actBrush {
+      0% { transform: translateX(-5px) rotate(-3deg); }
+      100% { transform: translateX(5px) rotate(3deg) translateY(-3px); }
+    }
+    .bun-actor.act-read .bun-body-wrap { animation: actRead 2.1s ease-in-out infinite alternate !important; }
+    @keyframes actRead {
+      0% { transform: rotate(-3deg) translateY(0); }
+      100% { transform: rotate(3deg) translateY(-4px); }
+    }
+    .bun-actor.act-goofy .bun-body-wrap { animation: actGoofy 0.42s var(--ease-jelly) infinite alternate !important; }
+    @keyframes actGoofy {
+      0% { transform: rotate(-8deg) scale(1.06, 0.94); }
+      100% { transform: rotate(8deg) translateY(-10px) scale(0.96, 1.06); }
+    }
+    .bun-actor.act-cool .bun-body-wrap { animation: actCool 1.2s ease-in-out infinite alternate !important; }
+    @keyframes actCool {
+      0% { transform: rotate(-3deg) translateY(0); }
+      100% { transform: rotate(3deg) translateY(-7px) scale(1.04); }
+    }
+    .bun-actor.act-chill .bun-body-wrap { animation: actChill 2.0s ease-in-out infinite alternate !important; }
+    @keyframes actChill {
+      0% { transform: rotate(-5deg) translateX(-4px); }
+      100% { transform: rotate(5deg) translateX(4px) translateY(-6px); }
+    }
+    .bun-actor.act-cheers .bun-body-wrap { animation: actCheers 0.5s var(--ease-jelly) infinite alternate !important; }
+    @keyframes actCheers {
+      0% { transform: translateY(0) rotate(-4deg) scale(1.05, 0.95); }
+      100% { transform: translateY(-14px) rotate(6deg) scale(0.97, 1.05); }
+    }
+    .bun-actor.act-pout .bun-body-wrap { animation: actPout 1.4s ease-in-out infinite alternate !important; }
+    @keyframes actPout {
+      0% { transform: rotate(-4deg) scale(1.02, 0.97); }
+      100% { transform: rotate(4deg) translateY(-4px) scale(0.98, 1.03); }
+    }
+    .bun-actor.act-sick .bun-body-wrap { animation: actSick 0.36s ease-in-out infinite alternate !important; }
+    @keyframes actSick {
+      0% { transform: translateX(-5px) scale(1.05, 0.94); }
+      100% { transform: translateX(5px) scale(0.96, 1.04); }
+    }
+
     /* Camera flash overlay for Camera Bun action */
     .camera-flash {
       position: fixed;
@@ -1831,8 +1881,8 @@
       inset: 0;
       border-radius: 6px;
       border: 1.8px solid rgba(255, 255, 255, 0.72);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 209, 92, 0.08));
-      backdrop-filter: blur(2px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 209, 92, 0.14));
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.2);
     }
     .cube-3d .f1 { transform: translateZ(calc(var(--cs, 34px) / 2)); }
     .cube-3d .f2 { transform: rotateY(180deg) translateZ(calc(var(--cs, 34px) / 2)); }
@@ -1847,11 +1897,11 @@
       100% { transform: translateY(0) rotateX(360deg) rotateY(360deg); }
     }
 
-    /* Interactive 3D tilt polish on all story cards */
+    /* Interactive 3D tilt polish on all story cards (no preserve-3d to prevent Safari/Firefox clipping) */
     .story-card,
     .speech-bubble {
-      transform-style: preserve-3d;
-      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     /* Shockwave tap ripple */
@@ -2167,7 +2217,7 @@
       100% { transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); opacity: 1; }
     }
 
-    /* "24 Shades of Bun" Glossy Button inside Playground */
+    /* "32 Shades of Bun" Glossy Button inside Playground */
     .shades-fab {
       border: 3px solid #fff;
       border-radius: 999px;
@@ -2190,7 +2240,7 @@
       box-shadow: 0 1px 0 rgba(128, 30, 58, 0.52);
     }
 
-    /* Frosted 3D Pop-up Picker Drawer for ALL 24 Shades of Bun */
+    /* Frosted 3D Pop-up Picker Drawer for ALL 32 Shades of Bun */
     .shades-backdrop {
       position: fixed;
       inset: 0;
@@ -3047,15 +3097,15 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6L2.7 8.8l6.7-.6z" />
       </svg>
-      <span>24 Shades of Bun</span>
+      <span>32 Shades of Bun</span>
     </button>
   </section>
 
-  <!-- Pop-up "24 Shades of Bun" Selector Drawer -->
-  <div class="shades-backdrop" id="shades-drawer" role="dialog" aria-modal="true" aria-label="24 Shades of Bun">
+  <!-- Pop-up "32 Shades of Bun" Selector Drawer -->
+  <div class="shades-backdrop" id="shades-drawer" role="dialog" aria-modal="true" aria-label="32 Shades of Bun">
     <div class="shades-sheet">
       <div class="shades-head">
-        <span class="shades-title">✨ 24 Shades of Bun</span>
+        <span class="shades-title">✨ 32 Shades of Bun</span>
         <button type="button" class="shades-close" id="shades-close" aria-label="Close">×</button>
       </div>
       <div class="shades-grid" id="shades-grid"></div>
@@ -3110,28 +3160,36 @@
         kiss: "stickers/bun10.png",       // Kissing Bun ("Send Love Back")
       };
 
-      // Visually scanned per-pose Santa cap fit (percentage-based so it scales perfectly on ALL sizes!)
+      // Mathematically re-scanned per-pose Santa cap fit (accounts for actual PNG aspect ratio!)
       const CAP_FIT_MAP = {
-        "stickers/bun01.png": { top: "-3%", left: "50%", width: "47%", rot: "-6deg" },  // Waiting polite smile
-        "stickers/bun02.png": { top: "-1%", left: "44%", width: "44%", rot: "-16deg" }, // Curious tilted head (falls off!)
-        "stickers/bun03.png": { top: "-3%", left: "50%", width: "48%", rot: "-4deg" },  // Sad crying
-        "stickers/bun04.png": { top: "7%",  left: "50%", width: "44%", rot: "-4deg" },  // Laughing/cheering (tall ears)
-        "stickers/bun05.png": { top: "2%",  left: "50%", width: "46%", rot: "-4deg" },  // Talking/waving (tall ears)
+        "stickers/bun01.png": { top: "0%",  left: "50%", width: "46%", rot: "-6deg" },  // Polite smile
+        "stickers/bun02.png": { top: "3%",  left: "44%", width: "44%", rot: "-16deg" }, // Curious tilted head (falls off!)
+        "stickers/bun03.png": { top: "-2%", left: "50%", width: "47%", rot: "-4deg" },  // Sad crying
+        "stickers/bun04.png": { top: "8%",  left: "50%", width: "44%", rot: "-4deg" },  // Laughing/cheering (tall ears)
+        "stickers/bun05.png": { top: "4%",  left: "50%", width: "46%", rot: "-4deg" },  // Talking/waving (tall ears)
         "stickers/bun06.png": { top: "-3%", left: "50%", width: "47%", rot: "-4deg" },  // Bashful smile
-        "stickers/bun08.png": { top: "-4%", left: "50%", width: "46%", rot: "-5deg" },  // Holding red rose
-        "stickers/bun09.png": { top: "2%",  left: "50%", width: "45%", rot: "-4deg" },  // Hugging big red heart
+        "stickers/bun08.png": { top: "-2%", left: "50%", width: "46%", rot: "-5deg" },  // Holding red rose
+        "stickers/bun09.png": { top: "5%",  left: "50%", width: "44%", rot: "-4deg" },  // Hugging big red heart
         "stickers/bun10.png": { top: "-2%", left: "50%", width: "47%", rot: "-5deg" },  // Blowing kiss
-        "stickers/bun11.png": { top: "-2%", left: "34%", width: "40%", rot: "-10deg" }, // Eating giant sandwich (head shifted left!)
-        "stickers/bun12.png": { top: "-2%", left: "50%", width: "45%", rot: "-5deg" },  // Camera Bun
-        "stickers/bun16.png": { top: "-2%", left: "50%", width: "46%", rot: "-4deg" },  // Tongue-out Bun
-        "stickers/bun22.png": { top: "-1%", left: "38%", width: "42%", rot: "-10deg" }, // Silly panting (head shifted left!)
-        "stickers/bun18.png": { top: "1%",  left: "50%", width: "45%", rot: "-4deg" },  // Baby swaddled Bun
+        "stickers/bun11.png": { top: "-1%", left: "34%", width: "40%", rot: "-10deg" }, // Eating giant sandwich (head shifted left!)
+        "stickers/bun12.png": { top: "5%",  left: "50%", width: "45%", rot: "-5deg" },  // Camera Bun (wide PNG: lowered!)
+        "stickers/bun16.png": { top: "2%",  left: "50%", width: "46%", rot: "-4deg" },  // Tongue-out Bun (wide PNG: lowered!)
+        "stickers/bun18.png": { top: "0%",  left: "50%", width: "45%", rot: "-4deg" },  // Baby swaddled Bun
+        "stickers/bun20.png": { top: "6%",  left: "52%", width: "46%", rot: "6deg" },   // Sleepy pillow (wide PNG: lowered!)
         "stickers/bun21.png": { top: "-2%", left: "50%", width: "47%", rot: "-5deg" },  // Winking Bun
-        "stickers/bun20.png": { top: "-2%", left: "52%", width: "47%", rot: "6deg" },   // Sleepy pillow (tilted cozy right)
-        "stickers/bun24.png": { top: "-3%", left: "50%", width: "47%", rot: "-14deg" }, // Dizzy spiral eyes (askew!)
+        "stickers/bun22.png": { top: "12%", left: "38%", width: "42%", rot: "-10deg" }, // Silly panting (very wide PNG: lowered!)
+        "stickers/bun23.png": { top: "-2%", left: "50%", width: "47%", rot: "-5deg" },  // Angry red-faced
+        "stickers/bun24.png": { top: "-2%", left: "50%", width: "47%", rot: "-14deg" }, // Dizzy spiral eyes (askew!)
+        "stickers/bun25.png": { top: "-1%", left: "50%", width: "47%", rot: "-4deg" },  // Brushing teeth
+        "stickers/bun26.png": { top: "-3%", left: "50%", width: "46%", rot: "-4deg" },  // Reading blue book
+        "stickers/bun27.png": { top: "-1%", left: "46%", width: "45%", rot: "-9deg" },  // Goofy grin
+        "stickers/bun28.png": { top: "6%",  left: "48%", width: "44%", rot: "-5deg" },  // Cool shades (tall ears)
+        "stickers/bun30.png": { top: "-1%", left: "34%", width: "42%", rot: "-10deg" }, // Cheers mug (head shifted left!)
+        "stickers/bun31.png": { top: "-2%", left: "50%", width: "47%", rot: "-4deg" },  // Puppy pout
+        "stickers/bun32.png": { top: "-2%", left: "50%", width: "47%", rot: "-5deg" },  // Sick green
       };
 
-      // ALL 24 Playground Bun variants paired 1:1 with your exact custom speech bubbles & 5.5–8s GIF animations!
+      // ALL 32 Playground Bun variants paired 1:1 with custom speech bubbles & 5.5–8s GIF animations!
       const PLAYGROUND_ACTIONS = [
         { file: "stickers/bun11.png", action: "act-eat",     duration: 6500, fx: "chomp",   bubble: "Thaa jao, Aaaaaawwwwww" },
         { file: "stickers/bun12.png", action: "act-camera",  duration: 5500, fx: "camera",  bubble: "Kichuuuukkkkk" },
@@ -3155,12 +3213,21 @@
         { file: "stickers/bun05.png", action: "act-wave",    duration: 5500, fx: "sparkle", bubble: "Yeshhhh...!!!!" },
         { file: "stickers/bun06.png", action: "act-shy",     duration: 6000, fx: "none",    bubble: "......................" },
         { file: "stickers/bun07.png", action: "act-box",     duration: 5500, fx: "sparkle", bubble: "Yeeyyyyy paltyyy" },
+        // New 8 Buns (bun25–bun32)
+        { file: "stickers/bun25.png", action: "act-brush",   duration: 6000, fx: "sparkle", bubble: "Eeeeeeeeaaaaaaaaaa" },
+        { file: "stickers/bun26.png", action: "act-read",    duration: 6500, fx: "none",    bubble: "A B C D E F G H I J K L M N O P Q S T U V W X Y Z" },
+        { file: "stickers/bun27.png", action: "act-goofy",   duration: 5500, fx: "sparkle", bubble: "HiiHiiHAHAHAHA" },
+        { file: "stickers/bun28.png", action: "act-cool",    duration: 6000, fx: "sparkle", bubble: "Aura always +999" },
+        { file: "stickers/bun29.png", action: "act-chill",   duration: 6500, fx: "sparkle", bubble: "Sho jao glash te andal" },
+        { file: "stickers/bun30.png", action: "act-cheers",  duration: 6000, fx: "sparkle", bubble: "Toi baat nii" },
+        { file: "stickers/bun31.png", action: "act-pout",    duration: 6000, fx: "heart",   bubble: "Meh to shoo laha tha" },
+        { file: "stickers/bun32.png", action: "act-sick",    duration: 6000, fx: "none",    bubble: "Ganda Ganda Green Babbyyy" },
       ];
-      // #17 (IMG_48309cc0 polite smiling) is IDLE_BUBBLE_MSG ("Mene to tuch tiya bhi nii")
-      // #24 (IMG_37f9c58a dizzy spiral eyes) is DIZZY_BUBBLE_MSG ("Shittt Bhyiii") on hold & shake!
+      // bun01 (polite smiling) is IDLE_BUBBLE_MSG ("Mene to tuch tiya bhi nii")
+      // bun24 (dizzy spiral eyes) is DIZZY_BUBBLE_MSG ("Shittt Bhyiii") on hold & shake!
       const DIZZY_BUN_FILE = "stickers/bun24.png";
 
-      // Hide Santa cap on box burst, angel halo, pirate bandana, samurai hat, lightbulb & upside-down poses
+      // Hide Santa cap on box burst, angel halo, pirate bandana, samurai hat, lightbulb, upside-down & martini olive poses
       const HIDE_CAP_FILES = new Set([
         "stickers/bun07.png",
         "stickers/bun13.png",
@@ -3168,6 +3235,7 @@
         "stickers/bun15.png",
         "stickers/bun14.png",
         "stickers/bun17.png",
+        "stickers/bun29.png",
       ]);
 
       // Cute floating tap quips for the story screens (never changes story Bun's image!)
@@ -3465,12 +3533,32 @@
       }
 
       /* =====================================================================
+         CUSTOM BACKGROUND MUSIC (music.mp3 — soft low volume + voice ducking!)
+         ===================================================================== */
+      const BASE_MUSIC_VOL = 0.22;
+      const DUCK_MUSIC_VOL = 0.06;
+      const bgMusic = new Audio("music.mp3");
+      bgMusic.loop = true;
+      bgMusic.preload = "auto";
+      bgMusic.volume = BASE_MUSIC_VOL;
+
+      function duckBgMusic(active) {
+        bgMusic.volume = active ? DUCK_MUSIC_VOL : BASE_MUSIC_VOL;
+      }
+
+      /* =====================================================================
          CUSTOM VOICE CLIPS (kiss.m4a on Kissing Bun, love.m4a on Gift Open!)
          ===================================================================== */
       const kissAudio = new Audio("kiss.m4a");
       kissAudio.preload = "auto";
       const loveAudio = new Audio("love.m4a");
       loveAudio.preload = "auto";
+
+      [kissAudio, loveAudio].forEach((a) => {
+        a.addEventListener("play", () => duckBgMusic(true));
+        a.addEventListener("ended", () => duckBgMusic(false));
+        a.addEventListener("pause", () => duckBgMusic(false));
+      });
 
       function playSound(audioObj) {
         try {
@@ -3755,7 +3843,8 @@
       function resizeCanvases() {
         width = window.innerWidth;
         height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // Cap DPR on mobile for silky-smooth 60fps canvas rendering
+        dpr = width < 768 ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
 
         ambientCanvas.width = Math.floor(width * dpr);
         ambientCanvas.height = Math.floor(height * dpr);
@@ -3834,7 +3923,7 @@
 
       function initAmbient() {
         const isMobile = width < 600;
-        const count = Math.min(104, Math.max(isMobile ? 54 : 84, Math.floor((width * height) / 11800)));
+        const count = isMobile ? 34 : Math.min(82, Math.max(58, Math.floor((width * height) / 14500)));
         particles = Array.from({ length: count }, () => createParticle(true));
       }
 
@@ -4127,8 +4216,15 @@
           btn.classList.add("voice-playing");
           if (audioSrc) {
             const clip = new Audio(audioSrc);
-            clip.addEventListener("ended", () => btn.classList.remove("voice-playing"), { once: true });
-            clip.play().catch(() => btn.classList.remove("voice-playing"));
+            duckBgMusic(true);
+            clip.addEventListener("ended", () => {
+              btn.classList.remove("voice-playing");
+              duckBgMusic(false);
+            }, { once: true });
+            clip.play().catch(() => {
+              btn.classList.remove("voice-playing");
+              duckBgMusic(false);
+            });
           } else {
             playChimeSequence(fallbackNotes);
             setTimeout(() => btn.classList.remove("voice-playing"), 900);
@@ -4707,8 +4803,16 @@
 
         clearTimeout(melodyTimer);
         if (musicPlaying) {
-          ensureAudio();
-          scheduleNextNote();
+          bgMusic.volume = BASE_MUSIC_VOL;
+          bgMusic.play().catch(() => {
+            musicPlaying = false;
+            musicBtn.classList.remove("playing");
+            musicBtn.setAttribute("aria-pressed", "false");
+            musicIconOff.style.display = "block";
+            musicIconOn.style.display = "none";
+          });
+        } else {
+          bgMusic.pause();
         }
       });
 
@@ -4735,14 +4839,14 @@
       });
 
       /* ---------------------------------------------------------------------
-         "24 SHADES OF BUN" INTERACTIVE SELECTOR DRAWER
+         "32 SHADES OF BUN" INTERACTIVE SELECTOR DRAWER
          --------------------------------------------------------------------- */
       const shadesBtn = document.getElementById("shades-btn");
       const shadesDrawer = document.getElementById("shades-drawer");
       const shadesClose = document.getElementById("shades-close");
       const shadesGrid = document.getElementById("shades-grid");
 
-      const ALL_24_SHADES = [
+      const ALL_32_SHADES = [
         { label: "Polite",      file: BUN_IMAGES.waiting,                                             action: "act-shy",     duration: 5500, fx: "none",    bubble: IDLE_BUBBLE_MSG },
         ...PLAYGROUND_ACTIONS.map((a, idx) => {
           const names = [
@@ -4750,6 +4854,7 @@
             "Tongue Out", "Idea", "Baby", "Samurai", "Sleepy", "Wink",
             "Panting", "Kiss", "Rose", "Heart", "Curious", "Crying",
             "Angry", "Waving", "Shy", "Party Box",
+            "Brushing", "Reading", "Goofy", "Cool Shades", "Martini", "Cheers", "Pout", "Sick Green",
           ];
           return { ...a, label: names[idx] || `Bun ${idx + 1}` };
         }),
@@ -4758,7 +4863,7 @@
 
       function buildShadesGrid() {
         const frag = document.createDocumentFragment();
-        ALL_24_SHADES.forEach((shade, idx) => {
+        ALL_32_SHADES.forEach((shade) => {
           const tile = document.createElement("button");
           tile.type = "button";
           tile.className = "shade-tile";
